@@ -1,0 +1,50 @@
+name: build-windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest -v
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build GUI exe
+        run: pyinstaller --onefile --windowed --name PwnCheck pwncheck_gui.py
+
+      - name: Build CLI exe
+        run: pyinstaller --onefile --name pwncheck-cli pwncheck.py
+
+      - name: Smoke test CLI exe
+        run: .\dist\pwncheck-cli.exe --generate --offline
+
+      - name: SHA-256
+        shell: pwsh
+        run: |
+          Get-FileHash dist\*.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Out-File dist\SHA256SUMS.txt -Encoding ascii
+          Get-Content dist\SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pwncheck-windows
+          path: dist/*
+
+      - name: Attach to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*

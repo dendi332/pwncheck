@@ -10,6 +10,7 @@ import argparse
 import getpass
 import hashlib
 import math
+import os
 import secrets
 import string
 import sys
@@ -181,7 +182,11 @@ def generate(length: int = 20) -> str:
 
 
 # ───────────────────────── CLI ─────────────────────────
-USE_COLOR = sys.stdout.isatty()
+USE_COLOR = bool(sys.stdout and sys.stdout.isatty())  # в оконном .exe stdout равен None
+if sys.platform == "win32" and USE_COLOR:
+    os.system("")  # включает ANSI-цвета в консоли Windows
+if sys.stdout is not None and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(errors="replace")  # не падать на кодировках консоли Windows
 
 
 def color(text: str, code: str) -> str:

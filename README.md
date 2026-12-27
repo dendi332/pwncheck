@@ -70,3 +70,11 @@
 ## Лицензия
 
 MIT, см. [LICENSE](LICENSE).
+
+## Windows
+
+Готовые `PwnCheck.exe` (окно) и `pwncheck-cli.exe` лежат в [Releases](../../releases).
+Файлы не подписаны, поэтому SmartScreen может показать предупреждение.
+Сверьте хеш с `SHA256SUMS.txt` или соберите сами: `pyinstaller --onefile --windowed pwncheck_gui.py`.
+
+Из исходников: `py pwncheck_gui.py`.
