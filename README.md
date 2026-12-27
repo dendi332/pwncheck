@@ -2,7 +2,7 @@
 
 ![tests](https://github.com/dendi332/pwncheck/actions/workflows/tests.yml/badge.svg)
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![python](https://img.shields.io/badge/python-3.9%2B-green)
+![python](https://img.shields.io/badge/python-3.10%2B-green)
 ![deps](https://img.shields.io/badge/dependencies-none-brightgreen)
 
 Проверка пароля на утечки через [Have I Been Pwned](https://haveibeenpwned.com/Passwords)
